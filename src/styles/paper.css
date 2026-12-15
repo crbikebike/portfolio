@@ -51,17 +51,6 @@
 
 .panel--who .panel-inner {
   font-family: var(--font-body);
-  transform: rotate(0.6deg);
-}
-
-.panel--who .panel-inner p:nth-of-type(2) {
-  transform: rotate(-0.8deg);
-  display: inline-block;
-}
-
-.panel--who .panel-inner p:nth-of-type(3) {
-  transform: rotate(0.5deg);
-  display: inline-block;
 }
 
 /* --- Panel 2: what i build — full construction paper --- */
@@ -80,9 +69,21 @@
 
 .scrap {
   font-family: var(--font-body);
-  background: var(--paper-cream-deep);
+  position: relative;
+  isolation: isolate;
   padding: 1.75rem 2rem 2rem;
-  box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* The colored paper scrap sits behind the text and carries the tilt and
+   torn edge, so the words themselves stay perfectly level. */
+.scrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--scrap-color, var(--scrap-peach));
+  transform: rotate(var(--scrap-tilt, 0deg));
+  filter: drop-shadow(6px 8px 0 rgba(0, 0, 0, 0.08));
   clip-path: polygon(
     1% 4%, 8% 0%, 22% 2%, 38% 0%, 55% 1.5%, 71% 0%, 88% 2%, 99% 0%,
     100% 12%, 98% 28%, 100% 45%, 97% 60%, 100% 76%, 98% 92%, 100% 100%,
@@ -124,26 +125,16 @@
   text-underline-offset: 3px;
 }
 
-.contact-line:nth-of-type(2) {
-  transform: rotate(-0.6deg);
-  display: inline-block;
-}
-
-.contact-line:nth-of-type(3) {
-  transform: rotate(0.7deg);
-  display: inline-block;
-}
-
 /* Scraps cycle through the pastel palette and alternate their tilt. */
 .panel-note {
   font-family: var(--font-body);
   color: var(--ink-soft);
 }
 
-.scrap:nth-child(4n + 1) { background: var(--scrap-peach); transform: rotate(-1.5deg); margin-right: 8%; }
-.scrap:nth-child(4n + 2) { background: var(--scrap-sage); transform: rotate(1.2deg); margin-left: 6%; }
-.scrap:nth-child(4n + 3) { background: var(--scrap-rose); transform: rotate(-0.9deg); margin-right: 4%; }
-.scrap:nth-child(4n + 4) { background: var(--scrap-sky); transform: rotate(0.8deg); margin-left: 4%; }
+.scrap:nth-child(4n + 1) { --scrap-color: var(--scrap-peach); --scrap-tilt: -1.5deg; margin-right: 8%; }
+.scrap:nth-child(4n + 2) { --scrap-color: var(--scrap-sage); --scrap-tilt: 1.2deg; margin-left: 6%; }
+.scrap:nth-child(4n + 3) { --scrap-color: var(--scrap-rose); --scrap-tilt: -0.9deg; margin-right: 4%; }
+.scrap:nth-child(4n + 4) { --scrap-color: var(--scrap-sky); --scrap-tilt: 0.8deg; margin-left: 4%; }
 
 .scrap p + p { margin-top: 0.75rem; }
 
@@ -245,7 +236,6 @@
   font-size: clamp(1.75rem, 5vw, 2.5rem);
   letter-spacing: -0.01em;
   color: var(--ink);
-  transform: rotate(-1deg);
   display: inline-block;
 }
 
