@@ -67,37 +67,14 @@
   margin-top: 2rem;
 }
 
+/* Project cards: rounded rectangles in the pastel palette. The ink
+   border keeps them distinct from the kraft background (~8.6:1). */
 .scrap {
   font-family: var(--font-body);
-  position: relative;
-  isolation: isolate;
-  padding: 1.75rem 2rem 2rem;
-}
-
-/* Two torn-paper layers sit behind the text: a dark one a hair larger
-   (the outline, so cards stand out from the kraft at 8:1) and the pastel
-   paper on top. Everything stays level; cards only shift left and right. */
-.scrap::before,
-.scrap::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  clip-path: polygon(
-    1% 4%, 8% 0%, 22% 2%, 38% 0%, 55% 1.5%, 71% 0%, 88% 2%, 99% 0%,
-    100% 12%, 98% 28%, 100% 45%, 97% 60%, 100% 76%, 98% 92%, 100% 100%,
-    85% 98%, 68% 100%, 50% 98.5%, 33% 100%, 15% 98%, 2% 100%,
-    0% 85%, 2% 68%, 0% 50%, 3% 33%, 0% 16%
-  );
-}
-
-.scrap::before {
-  inset: -2px;
-  background: var(--ink);
-}
-
-.scrap::after {
-  inset: 0;
   background: var(--scrap-color, var(--scrap-peach));
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 1.75rem 2rem 2rem;
 }
 
 .scrap h3 {
