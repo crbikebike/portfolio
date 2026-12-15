@@ -6,6 +6,9 @@
   <meta name="description" content="Chris Race: product leader who builds. Group PM at BambooHR, maker of things with Claude Code." />
   <title>Chris Race · product leader who builds</title>
   <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -34,14 +37,10 @@
   <main id="sheet">
 
     <section id="panel-splash" class="panel panel--splash" data-panel-index="0">
-      <div class="splash-bleed" aria-hidden="true"></div>
       <div class="splash-inner">
         <p class="splash-line">hey, i'm chris</p>
         <p class="splash-sub">product leader who builds. group pm at bamboohr. i ship real tools with claude code on the side.</p>
-        <p class="splash-actions">
-          <button type="button" class="open-all" data-open-all>in a hurry? unfold everything ↓</button>
-          <a href="https://github.com/crbikebike" target="_blank" rel="noopener noreferrer">github</a>
-        </p>
+
         <svg class="splash-dog" viewBox="360 172 276 370" role="img" aria-label="Claude the dog, sitting and panting happily">
           <style>
             /* Still by default; wag.js animates bursts of 3-6 swings at random intervals. */
@@ -348,89 +347,55 @@
           <path d="M517 278 Q531 270 545 278 Q545 292 531 297 Q517 292 517 278 Z" fill="#2e2a29"/>
           <ellipse cx="525" cy="279" rx="4" ry="2.4" fill="#4a4443"/>
         </svg>
-        <p class="splash-caption">that's claude. (the dog, not the ai.)</p>
+        <p class="splash-caption">that's claude, my dog. not the ai.</p>
       </div>
-      <button
-        type="button"
-        class="dog-ear"
-        data-fold-trigger
-        data-target="panel-who"
-        aria-label="pull the corner to read more"
-      >
-        <span class="dog-ear-fold" aria-hidden="true"></span>
-      </button>
     </section>
 
-    <div class="fold-slot">
     <section id="panel-who" class="panel panel--who" data-panel-index="1">
-      <div class="fold-shadow" aria-hidden="true"></div>
-      <div class="highlight-sweep" aria-hidden="true"></div>
       <div class="panel-inner">
-        <div class="crease" aria-hidden="true"></div>
         <h2 class="panel-heading">who i am</h2>
         <p>I'm a product leader who builds. Fifteen-plus years taking software from idea to shipped: first as the sysadmin keeping the servers up, then as the analyst automating the factory floor, and now leading product teams at BambooHR.</p>
         <p>The through-line is that I like to make the thing, not just describe it. I've written the SQL and Python prototypes, run the design sprints, and lately I've been shipping real tools end to end with Claude Code as my pair.</p>
         <p>Building that way keeps me honest about what's hard, which makes me a better partner to the engineers and designers I lead.</p>
       </div>
-      <button type="button" class="dog-ear" data-fold-trigger data-target="panel-build" aria-label="pull the corner to see what i build">
-        <span class="dog-ear-fold" aria-hidden="true"></span>
-      </button>
     </section>
-    </div>
 
-    <div class="fold-slot">
     <section id="panel-build" class="panel panel--build" data-panel-index="2">
-      <div class="fold-shadow" aria-hidden="true"></div>
-      <div class="highlight-sweep" aria-hidden="true"></div>
       <div class="panel-inner">
-        <div class="crease" aria-hidden="true"></div>
         <h2 class="panel-heading">what i build</h2>
         <p class="panel-note">Side projects, all built by me with Claude Code. Each one started as a problem I actually had.</p>
         <div class="scraps">
           <article class="scrap">
             <h3>magpie</h3>
-            <p>A meeting recorder for macOS. It transcribes locally with whisper.cpp, then uses Claude to pull out a summary and a topic list. No more chasing someone for the transcript of a meeting I didn't own.</p>
-            <p class="scrap-tags">swift · whisper.cpp · claude api</p>
+            <p>A meeting recorder for my Mac. It transcribes on the laptop, then has Claude pull out a summary and the topics worth following up on. No more chasing someone for the transcript of a meeting I didn't own. <a href="https://github.com/crbikebike/magpie" target="_blank" rel="noopener noreferrer">github ↗</a></p>
+            <p class="scrap-learned"><strong>what i learned:</strong> solve the problem you actually have. A tool you use every day gets better faster than one you pitch.</p>
           </article>
           <article class="scrap">
-            <h3>ops: the agent team</h3>
-            <p>A kanban board that runs a pipeline of six AI agents (framing, interaction, backend, frontend, tech spec, PR review) to build my other product. Most of the work is teaching it restraint. A tuned pipeline is a small pipeline.</p>
-            <p class="scrap-tags">multi-agent · svelte · self-hosted ci</p>
+            <h3>the software factory</h3>
+            <p>A kanban board where a crew of six AI agents (problem framing, interaction, backend, frontend, tech spec, code review) builds my other product with me. Every action lives as a button on the board.</p>
+            <p class="scrap-learned"><strong>what i learned:</strong> tuning a pipeline is mostly deletion. Agents love adding steps and review gates. A tuned pipeline is a small one, and it runs on "set it and tweak it," not "set it and forget it."</p>
           </article>
           <article class="scrap">
             <h3>the shape of the game</h3>
-            <p>An interactive exhibit on the 12 formations teams used in the 2026 World Cup Round of 32. <a href="https://crbikebike.github.io/shape-of-soccer/" target="_blank" rel="noopener noreferrer">See it live ↗</a></p>
-            <p class="scrap-tags">data storytelling · github pages</p>
-          </article>
-          <article class="scrap">
-            <h3>claude code for pms</h3>
-            <p>A hands-on course that teaches product managers to work in the terminal with Claude Code, from first prompt to image generation.</p>
-            <p class="scrap-tags">course design · teaching</p>
+            <p>A visual guide to soccer tactics: the 12 formations teams lined up in at the 2026 World Cup Round of 32, and how each one shapes the way a team attacks and defends. <a href="https://crbikebike.github.io/shape-of-soccer/" target="_blank" rel="noopener noreferrer">see it live ↗</a></p>
+            <p class="scrap-learned"><strong>what i learned:</strong> a 4-3-3 is easier to understand when you watch it move than when you read a paragraph about it.</p>
           </article>
           <article class="scrap">
             <h3>thinkvalue</h3>
-            <p>A personal operating system for PMs: five habits, with AI handling the friction (transcription, formatting, first drafts) so the habits stick.</p>
-            <p class="scrap-tags">obsidian · claude skills</p>
+            <p>My personal operating system as a PM: five habits for keeping notes, sharpening strategy, and getting content out the door. AI handles the friction (transcription, formatting, first drafts) and I handle the judgment.</p>
+            <p class="scrap-learned"><strong>what i learned:</strong> habits fail on friction, not willpower. Automate the boring part and the habit sticks.</p>
           </article>
           <article class="scrap">
-            <h3>i want ur pod · workout · kidneypun.ch</h3>
-            <p>A podcast app for iOS, a one-screen climbing training tracker, and the joke site that started all this. I built it to learn how deploying works. It's still up, and still a joke.</p>
-            <p class="scrap-tags">swiftui · react + vite · a pun</p>
+            <h3>i want ur pod</h3>
+            <p>An open-source iOS podcast app for story-driven and investigative shows. Less talk show, more story arcs. It opens with a hand-picked set of places to start instead of an empty search box. <a href="https://github.com/crbikebike/i-want-ur-pod" target="_blank" rel="noopener noreferrer">github ↗</a></p>
+            <p class="scrap-learned"><strong>what i learned:</strong> a point of view is a feature. Writing the roadmap as user journeys with testable acceptance criteria kept the build honest.</p>
           </article>
         </div>
       </div>
-      <button type="button" class="dog-ear" data-fold-trigger data-target="panel-work" aria-label="pull the corner to see where i've worked">
-        <span class="dog-ear-fold" aria-hidden="true"></span>
-      </button>
     </section>
-    </div>
 
-    <div class="fold-slot">
     <section id="panel-work" class="panel panel--work" data-panel-index="3">
-      <div class="fold-shadow" aria-hidden="true"></div>
-      <div class="highlight-sweep" aria-hidden="true"></div>
       <div class="panel-inner">
-        <div class="crease" aria-hidden="true"></div>
         <h2 class="panel-heading">where i've worked</h2>
         <ol class="jobs">
           <li class="job">
@@ -499,19 +464,11 @@
           </li>
         </ol>
       </div>
-      <button type="button" class="dog-ear" data-fold-trigger data-target="panel-contact" aria-label="pull the corner to get in touch">
-        <span class="dog-ear-fold" aria-hidden="true"></span>
-      </button>
     </section>
-    </div>
 
-    <div class="fold-slot">
     <section id="panel-contact" class="panel panel--contact" data-panel-index="4">
-      <div class="fold-shadow" aria-hidden="true"></div>
-      <div class="highlight-sweep" aria-hidden="true"></div>
       <div class="panel-inner">
-        <div class="crease" aria-hidden="true"></div>
-        <h2 class="panel-heading boil-heading" data-boil>say hi</h2>
+        <h2 class="panel-heading">say hi</h2>
         <p>Want to talk about a product role, or about how any of this got built? I'd like to hear from you. Claude (the dog) is open to belly rubs.</p>
         <!-- TODO(chris): fill in your email and LinkedIn URL -->
         <p class="contact-line"><a href="mailto:you@example.com">you@example.com</a></p>
@@ -519,7 +476,6 @@
         <p class="contact-line"><a href="https://github.com/crbikebike" target="_blank" rel="noopener noreferrer">github.com/crbikebike</a></p>
       </div>
     </section>
-    </div>
 
   </main>
 

@@ -4,7 +4,7 @@
 
 :root {
   --font-body: Charter, "Iowan Old Style", "Palatino Linotype", Georgia, ui-serif, serif;
-  --font-display: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+  --font-display: "Fraunces", Charter, Georgia, ui-serif, serif;
 
   --paper-cream: #f4ecd8;
   --paper-cream-deep: #ece0c4;
@@ -49,14 +49,6 @@
   color: var(--ink);
 }
 
-.panel--who .panel-heading {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  transform: rotate(-1deg);
-  display: inline-block;
-}
-
 .panel--who .panel-inner {
   font-family: var(--font-body);
   transform: rotate(0.6deg);
@@ -77,14 +69,6 @@
 .panel--build {
   background: var(--kraft);
   color: var(--ink);
-}
-
-.panel--build .panel-heading {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  color: var(--ink);
-  transform: rotate(-1.4deg);
-  display: inline-block;
 }
 
 .scraps {
@@ -125,14 +109,6 @@
   background: var(--paper-cream);
   color: var(--ink);
   min-height: 60vh;
-}
-
-.panel--contact .panel-heading {
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 7vw, 3.5rem);
-  transform: rotate(-1deg);
-  display: inline-block;
-  margin-bottom: 1.5rem;
 }
 
 .panel--contact .panel-inner {
@@ -188,13 +164,6 @@
 .panel--work {
   background: var(--paper-cream-deep);
   color: var(--ink);
-}
-
-.panel--work .panel-heading {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  transform: rotate(-1deg);
-  display: inline-block;
 }
 
 .jobs {
@@ -266,4 +235,33 @@
 
 .job--early .job-role {
   font-style: normal;
+}
+
+/* --- One heading voice everywhere: Fraunces, lowercase, slight tilt --- */
+
+.panel-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transform: rotate(-1deg);
+  display: inline-block;
+}
+
+.scrap h3,
+.job h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.scrap-learned {
+  font-size: 0.95rem;
+}
+
+.scrap-learned strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
 }
