@@ -115,7 +115,7 @@ a {
 .splash-caption {
   margin: 0.25rem 0 0;
   font-size: 0.8rem;
-  color: #777;
+  color: #666;
 }
 
 /* --- Hero wayfinding: section links + scroll cue --- */
@@ -135,7 +135,7 @@ html {
 .splash-nav a {
   color: #1a1a1a;
   text-decoration: none;
-  border-bottom: 2px solid #e3b7c4;
+  border-bottom: 2px solid #b4607a;
   padding-bottom: 1px;
   transition: border-color 0.2s ease;
 }
