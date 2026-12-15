@@ -1,0 +1,12 @@
+node_modules
+dist
+art/scratch
+.DS_Store
+# Private working notes and reference material: kept locally, not published
+journey.md
+HANDOFF.md
+art/SPEC.md
+art/reference/
+art/archive/
+art/chris.svg
+.claude/

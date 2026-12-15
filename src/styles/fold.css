@@ -1,0 +1,188 @@
+/* fold.css — 3D letter-fold mechanics.
+   Everything here is gated behind html.js so a no-JS visit gets the
+   plain stacked base.css/paper.css layout instead. */
+
+/* Folded panels take no vertical space until pulled open — the closed
+   letter is exactly one splash tall. GSAP animates the slot's height in
+   sync with the rotation so the sheet grows as the paper comes down. */
+html.js .fold-slot {
+  height: 0;
+  overflow: visible;
+}
+
+html.js .fold-slot.is-open {
+  height: auto;
+}
+
+html.js .panel {
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+/* Panels 1-3 start folded flat up behind the bottom edge of the panel
+   above them, waiting to be pulled open. */
+html.js .panel[data-panel-index]:not([data-panel-index="0"]):not(.is-open) {
+  transform: rotateX(-180deg);
+  transform-origin: top center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.js .panel.is-open {
+  transform: rotateX(0deg);
+  opacity: 1;
+}
+
+html.js .panel.is-transitioning {
+  will-change: transform, opacity;
+}
+
+/* Dog-ears: only the ear on the most recently opened panel is shown.
+   JS toggles .ear-ready on the button once its panel has settled. */
+html.js .dog-ear {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+html.js .dog-ear.ear-ready {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Splash dog-ear is visible immediately, no JS gating needed. */
+html.js #panel-splash .dog-ear {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Once an ear has been pulled, it retires — the newly opened panel
+   grows its own ear instead. */
+html.js .dog-ear.is-consumed,
+html.js #panel-splash .dog-ear.is-consumed {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* Fake self-shadow: a darkening gradient laid over a panel as it
+   unfolds, mimicking the shade cast by the still-curved paper. */
+.fold-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 55%);
+  opacity: 0;
+}
+
+html.js .panel:not(.is-open) .fold-shadow {
+  opacity: 1;
+}
+
+/* Highlight sweep: a soft light band that passes over the panel once,
+   like a hand smoothing the crease flat at the end of the unfold. */
+.highlight-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+}
+
+/* Crease: a faint permanent line at the top of a panel that has been
+   opened, as if the paper still remembers the fold. */
+html.js .crease {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: -1.5rem;
+  right: -1.5rem;
+  height: 10px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+html.js .panel.is-open .crease {
+  opacity: 1;
+}
+
+/* Splash texture bleed: on the first pull, a soft paper-grain wash
+   rises into the still-plaintext splash so the page reads as one
+   sheet rather than two skins stapled together. */
+.splash-bleed {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(to top, #ece0c4, rgba(236, 224, 196, 0));
+}
+
+html.js .panel--splash.has-bled .splash-bleed {
+  opacity: 1;
+  transition: opacity 1.1s ease;
+}
+
+.panel--splash .splash-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep the ear absolutely anchored at the sheet corner, above the bleed. */
+.panel--splash .dog-ear {
+  z-index: 5;
+}
+
+/* --- Reduced motion: crossfade instead of fold, no boil --- */
+@media (prefers-reduced-motion: reduce) {
+  html.js .panel[data-panel-index]:not([data-panel-index="0"]):not(.is-open) {
+    transform: none;
+    opacity: 0;
+  }
+
+  /* No rotation means folded panels would overflow their collapsed
+     slots downward and leave ghost scroll space — clip them instead. */
+  html.js .fold-slot:not(.is-open) {
+    overflow: hidden;
+  }
+
+  html.js .panel.is-open {
+    transform: none;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+  }
+
+  .highlight-sweep {
+    display: none;
+  }
+
+  .fold-shadow {
+    display: none;
+  }
+
+  html.js .dog-ear,
+  html.js .dog-ear.ear-ready {
+    transition: opacity 0.3s ease;
+  }
+
+  .boil-heading {
+    filter: none !important;
+  }
+}
+
+.boil-heading {
+  filter: url(#boil-0);
+}
+
