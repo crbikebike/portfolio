@@ -74,15 +74,14 @@
   padding: 1.75rem 2rem 2rem;
 }
 
-/* The colored paper scrap sits behind the text and carries the tilt and
-   torn edge, so the words themselves stay perfectly level. */
+/* The colored paper scrap sits behind the text and carries the torn
+   edge. Everything stays level; cards are only offset left and right. */
 .scrap::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: var(--scrap-color, var(--scrap-peach));
-  transform: rotate(var(--scrap-tilt, 0deg));
   filter: drop-shadow(6px 8px 0 rgba(0, 0, 0, 0.08));
   clip-path: polygon(
     1% 4%, 8% 0%, 22% 2%, 38% 0%, 55% 1.5%, 71% 0%, 88% 2%, 99% 0%,
@@ -125,16 +124,16 @@
   text-underline-offset: 3px;
 }
 
-/* Scraps cycle through the pastel palette and alternate their tilt. */
+/* Scraps cycle through the pastel palette and alternate their offset. */
 .panel-note {
   font-family: var(--font-body);
   color: var(--ink-soft);
 }
 
-.scrap:nth-child(4n + 1) { --scrap-color: var(--scrap-peach); --scrap-tilt: -1.5deg; margin-right: 8%; }
-.scrap:nth-child(4n + 2) { --scrap-color: var(--scrap-sage); --scrap-tilt: 1.2deg; margin-left: 6%; }
-.scrap:nth-child(4n + 3) { --scrap-color: var(--scrap-rose); --scrap-tilt: -0.9deg; margin-right: 4%; }
-.scrap:nth-child(4n + 4) { --scrap-color: var(--scrap-sky); --scrap-tilt: 0.8deg; margin-left: 4%; }
+.scrap:nth-child(4n + 1) { --scrap-color: var(--scrap-peach); margin-right: 8%; }
+.scrap:nth-child(4n + 2) { --scrap-color: var(--scrap-sage); margin-left: 6%; }
+.scrap:nth-child(4n + 3) { --scrap-color: var(--scrap-rose); margin-right: 4%; }
+.scrap:nth-child(4n + 4) { --scrap-color: var(--scrap-sky); margin-left: 4%; }
 
 .scrap p + p { margin-top: 0.75rem; }
 
@@ -228,7 +227,7 @@
   font-style: normal;
 }
 
-/* --- One heading voice everywhere: Fraunces, lowercase, slight tilt --- */
+/* --- One heading voice everywhere: Fraunces, lowercase, level --- */
 
 .panel-heading {
   font-family: var(--font-display);
