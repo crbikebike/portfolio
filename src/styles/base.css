@@ -117,3 +117,75 @@ a {
   font-size: 0.8rem;
   color: #777;
 }
+
+/* --- Hero wayfinding: section links + scroll cue --- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.splash-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.splash-nav a {
+  color: #1a1a1a;
+  text-decoration: none;
+  border-bottom: 2px solid #e3b7c4;
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease;
+}
+
+.splash-nav a:hover,
+.splash-nav a:focus-visible {
+  border-color: #1a1a1a;
+}
+
+.panel--splash {
+  position: relative;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  color: #555;
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.scroll-cue svg {
+  /* A short burst of bounces, then a rest, so it nudges without nagging. */
+  animation: scroll-nudge 3.2s ease-in-out infinite;
+}
+
+@keyframes scroll-nudge {
+  0%, 40%, 100% { transform: translateY(0); }
+  10% { transform: translateY(6px); }
+  20% { transform: translateY(0); }
+  30% { transform: translateY(6px); }
+}
+
+.scroll-cue:hover,
+.scroll-cue:focus-visible {
+  color: #1a1a1a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-cue svg {
+    animation: none;
+  }
+}
