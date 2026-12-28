@@ -76,6 +76,7 @@ a {
 
 .splash-sub {
   margin: 0;
+  text-wrap: balance;
   color: #555;
   font-size: 1rem;
 }
