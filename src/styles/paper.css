@@ -240,3 +240,31 @@
   font-weight: 600;
   color: var(--ink);
 }
+
+/* --- Project screenshots: tall ones sit beside the text, wide ones on top --- */
+
+.scrap-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.25rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+}
+
+.scrap--tall .scrap-shot {
+  width: 150px;
+}
+
+@media (min-width: 36rem) {
+  .scrap--tall {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .scrap--tall .scrap-shot {
+    margin: 0.25rem 0 0;
+  }
+}
