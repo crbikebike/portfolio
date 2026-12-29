@@ -1,87 +1,112 @@
-/* paper.css — fidelity-gradient styling for panels 1-3.
-   Applies regardless of JS: this is "the look", flat and static.
-   Procedural paper texture via inline SVG feTurbulence, no image assets. */
+/* paper.css: everything below the opening.
+   Sections alternate between two light off-whites, with lots of space
+   and one accent: the blue of Claude's collar. */
 
 :root {
   --font-body: Charter, "Iowan Old Style", "Palatino Linotype", Georgia, ui-serif, serif;
   --font-display: "Fraunces", Charter, Georgia, ui-serif, serif;
 
-  --paper-cream: #f4ecd8;
-  --paper-cream-deep: #ece0c4;
-  --kraft: #d9c19c;
-  --kraft-deep: #c9a876;
-  --ink: #2b2620;
-  --ink-soft: #4a4137;
-
-  --scrap-peach: #e8c1a0;
-  --scrap-sage: #b7cfa4;
-  --scrap-rose: #e3b7c4;
-  --scrap-sky: #a9c6cf;
+  --page: #f4f1ea;
+  --page-light: #fdfcf9;
+  --card: #fdfcf9;
+  --ink: #1a1a1a;
+  --ink-soft: #4f5155;
+  --collar: #5b7fae;      /* exact collar color: marks and underlines */
+  --collar-deep: #3a5b87; /* same hue, dark enough for text */
 }
 
-/* Reusable procedural grain, tiled via background-image data URI. */
-.paper-texture {
-  position: relative;
-  isolation: isolate;
-}
+/* --- Shared section rhythm --- */
 
-.paper-texture::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.5;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  background-repeat: repeat;
-}
-
-.paper-texture > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* --- Panel 1: who i am — paper begins, type warms up --- */
-
-.panel--who {
-  background: var(--paper-cream);
+.panel--who,
+.panel--build,
+.panel--work,
+.panel--contact {
   color: var(--ink);
+  padding-top: clamp(4rem, 10vw, 7rem);
+  padding-bottom: clamp(4rem, 10vw, 7rem);
 }
 
-.panel--who .panel-inner {
+.panel--who .panel-inner,
+.panel--build .panel-inner,
+.panel--work .panel-inner,
+.panel--contact .panel-inner {
   font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
 }
 
-/* --- Panel 2: what i build — full construction paper --- */
+.panel--build,
+.panel--contact {
+  background: var(--page);
+}
 
-.panel--build {
-  background: var(--kraft);
+.panel--who,
+.panel--work {
+  background: var(--page-light);
+}
+
+.panel--contact {
+  min-height: 60vh;
+}
+
+.panel-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--ink);
 }
+
+.panel-note {
+  color: var(--ink-soft);
+}
+
+.panel-inner a {
+  color: var(--collar-deep);
+  text-decoration-color: var(--collar);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.panel-inner a:hover {
+  color: var(--ink);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--collar-deep);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* --- what i build --- */
 
 .scraps {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
-  margin-top: 2rem;
+  gap: 2rem;
+  margin-top: 2.5rem;
 }
 
-/* Project cards: rounded rectangles in the pastel palette. The ink
-   border keeps them distinct from the kraft background (~8.6:1). */
 .scrap {
-  font-family: var(--font-body);
-  background: var(--scrap-color, var(--scrap-peach));
-  border: 1.5px solid var(--ink);
+  background: var(--card);
   border-radius: 18px;
-  padding: 1.75rem 2rem 2rem;
+  padding: 2rem;
+}
+
+.scrap h3,
+.job h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--ink);
 }
 
 .scrap h3 {
-  margin: 0 0 0.6rem;
-  font-family: var(--font-display);
+  margin-bottom: 0.6rem;
   font-size: 1.4rem;
-  color: var(--ink);
+  line-height: 1.25;
 }
 
 .scrap p {
@@ -89,150 +114,12 @@
   color: var(--ink-soft);
 }
 
-/* --- Panel 3: contact — full hand-made world --- */
-
-.panel--contact {
-  background: var(--paper-cream);
-  color: var(--ink);
-  min-height: 60vh;
-}
-
-.panel--contact .panel-inner {
-  font-family: var(--font-body);
-}
-
-.contact-line {
-  font-size: 1.15rem;
-}
-
-.contact-line a {
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-/* Scraps cycle through the pastel palette and alternate their offset. */
-.panel-note {
-  font-family: var(--font-body);
-  color: var(--ink-soft);
-}
-
-.scrap:nth-child(4n + 1) { --scrap-color: var(--scrap-peach); margin-right: 8%; }
-.scrap:nth-child(4n + 2) { --scrap-color: var(--scrap-sage); margin-left: 6%; }
-.scrap:nth-child(4n + 3) { --scrap-color: var(--scrap-rose); margin-right: 4%; }
-.scrap:nth-child(4n + 4) { --scrap-color: var(--scrap-sky); margin-left: 4%; }
-
-.scrap p + p { margin-top: 0.75rem; }
-
-.scrap-tags {
-  font-family: ui-monospace, "SF Mono", monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
-  opacity: 0.8;
-}
-
-.scrap a {
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-/* --- Panel 3: where i've worked — index card on cream --- */
-
-.panel--work {
-  background: var(--paper-cream-deep);
-  color: var(--ink);
-}
-
-.jobs {
-  list-style: none;
-  margin: 1.5rem 0 0;
-  padding: 0 0 0 1.25rem;
-  border-left: 2px dashed #8a6a3e;
-  font-family: var(--font-body);
-}
-
-.job {
-  position: relative;
-  margin: 0 0 2rem;
-}
-
-.job::before {
-  content: "";
-  position: absolute;
-  left: calc(-1.25rem - 7px);
-  top: 0.45rem;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--scrap-rose);
-  border: 2px solid var(--ink);
-}
-
-.job:nth-child(2n)::before { background: var(--scrap-sage); }
-.job:nth-child(3n)::before { background: var(--scrap-sky); }
-
-.job-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 1rem;
-}
-
-.job h3 {
-  margin: 0;
-  font-size: 1.2rem;
-}
-
-.job-when {
-  font-family: ui-monospace, "SF Mono", monospace;
-  font-size: 0.8rem;
-  color: var(--ink-soft);
-}
-
-.panel-inner .job-role {
-  margin: 0.15rem 0 0.5rem;
-  font-style: italic;
-  color: var(--ink-soft);
-}
-
-.job-role span {
-  font-style: normal;
-  font-size: 0.85em;
-}
-
-.job ul {
-  margin: 0;
-  padding-left: 1.1rem;
-}
-
-.job li {
-  margin: 0 0 0.35rem;
-}
-
-.job--early .job-role {
-  font-style: normal;
-}
-
-/* --- One heading voice everywhere: Fraunces, lowercase, level --- */
-
-.panel-heading {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  display: inline-block;
-}
-
-.scrap h3,
-.job h3 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.005em;
+.scrap p + p {
+  margin-top: 0.75rem;
 }
 
 .scrap-learned {
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .scrap-learned strong {
@@ -241,15 +128,14 @@
   color: var(--ink);
 }
 
-/* --- Project screenshots: tall ones sit beside the text, wide ones on top --- */
+/* Screenshots: tall ones sit beside the text, wide ones on top. */
 
 .scrap-shot {
   display: block;
   width: 100%;
   height: auto;
-  margin-bottom: 1.25rem;
-  border: 1.5px solid var(--ink);
-  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  border-radius: 10px;
 }
 
 .scrap--tall .scrap-shot {
@@ -260,11 +146,84 @@
   .scrap--tall {
     display: grid;
     grid-template-columns: 150px 1fr;
-    gap: 1.5rem;
+    gap: 1.75rem;
     align-items: start;
   }
 
   .scrap--tall .scrap-shot {
     margin: 0.25rem 0 0;
+  }
+}
+
+/* --- where i've worked --- */
+
+.jobs {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+}
+
+.job + .job {
+  margin-top: 3rem;
+}
+
+.job-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.job h3 {
+  font-size: 1.3rem;
+}
+
+.job-when {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.panel-inner .job-role {
+  margin: 0.15rem 0 0.75rem;
+  text-wrap: balance;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.job-role span {
+  font-style: normal;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.job ul {
+  list-style: disc;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.job li {
+  margin: 0 0 0.5rem;
+}
+
+.job li::marker {
+  color: var(--collar);
+}
+
+.panel-inner .job--early .job-role {
+  font-style: normal;
+  text-wrap: wrap;
+}
+
+/* --- say hi --- */
+
+.contact-line {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 30rem) {
+  .scrap {
+    padding: 1.5rem;
   }
 }
